@@ -1,295 +1,603 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Axon에서 로봇과 차량의 물리 시뮬레이션을 살펴보세요. 시험 조건부터 결과 수치와 영상까지 한 화면에서 확인할 수 있습니다.">
-<link rel="icon" href="axon-mark.svg?v=wordmark" type="image/svg+xml" sizes="any">
-<title>Axon Dynamics — 물리 시뮬레이션 특화 AI</title>
-<link rel="stylesheet" href="style.css?v=about-wordmark">
-<script src="pallet-results.js?v=part-trials" defer></script>
-<script src="app.js?v=dock-workflow" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Axon Dynamics는 물리 시뮬레이션을 결합한 AI를 만듭니다. 질문에서 실험 조건을 정리하고 실제 시뮬레이션 영상과 비교 결과로 답합니다.">
+  <link rel="icon" href="axon-mark.svg?v=renewal" type="image/svg+xml" sizes="any">
+  <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Paperlogy-6SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Axon Dynamics — 시뮬레이션으로 답하는 AI</title>
+  <link rel="stylesheet" href="style.css?v=renewal-1">
+  <script src="pallet-results.js?v=part-trials" defer></script>
+  <script src="app.js?v=renewal-1" defer></script>
 </head>
 <body>
-<header id="top"><div class="wrap nav">
-<a class="brand" href="#top"><img src="axon-logo.svg" width="137" height="44" alt="Axon Dynamics"></a>
-<nav aria-label="주 메뉴"><a href="#product">제품</a><a href="#lab">Axon 실험실</a><a href="#deployment">기업 도입</a><a href="#about">회사 소개</a></nav>
-<a class="button small" href="#lab">실험실 보기</a>
-</div></header>
-<main>
-<section class="hero" aria-labelledby="title">
-<div class="wrap hero-grid">
-<div class="hero-copy">
-<p class="eyebrow">AXON / PHYSICAL AI</p>
-<h1 id="title">시뮬레이션으로 답하는 AI</h1>
-<p class="intro">로봇과 차량의 시험 조건을 비교하고, 결과를 수치와 영상으로 확인하세요.</p>
-<a class="button" href="#lab">Axon 실험실 보기</a>
-<a class="dx-link" href="#product">Axon의 작동 방식</a>
-</div>
-<section class="axon-window" aria-labelledby="preview-chat-title">
-<div class="axon-window-header">
-<img src="axon-logo.svg" width="100" height="32" alt="Axon Dynamics">
-<h2 id="preview-chat-title">Axon 실험실</h2>
-</div>
-<div class="hero-workspace">
-<section class="preview-chat" aria-label="대화">
-<div class="preview-chat-body">
-<div class="chat-turn"><div class="from-user"><p>2.5 kg 커피 상자를 팔레트에 옮길 때, 관절 이동이 가장 적은 조합은 뭐야?</p></div></div>
-<div class="chat-turn"><div class="from-axon"><p class="label">Axon</p><p>적재를 마친 두 조합 중 <strong>UR10e + PowerPick 0 mm</strong>의 관절 이동이 가장 적었어요. 100 mm 조합보다 48.4° 적었습니다.</p></div></div>
-</div>
-<div class="chat-messages" role="log" aria-label="Axon 실험실 대화"></div>
-<form class="chat-compose">
-<input name="message" type="text" aria-label="Axon 실험실에 질문하기" placeholder="Axon에게 질문하기" maxlength="1000" required>
-<button type="submit" class="chat-send" aria-label="보내기"></button>
-</form>
-</section>
-<figure class="hero-preview">
-<figcaption>시뮬레이션 결과 <span>Isaac Sim</span></figcaption>
-<video controls playsinline preload="none" poster="media/warehouse-palletizing.jpg" aria-label="Isaac Sim 창고에서 컨베이어의 상자를 팔레트에 옮기는 영상">
-<source src="media/warehouse-palletizing.mp4" type="video/mp4">
-</video>
-<div class="preview-comparison">
-<table>
-<caption>동일한 2.5 kg 상자로 시험한 5개 조합</caption>
-<thead><tr><th scope="col">조합</th><th scope="col">적재 결과</th><th scope="col">관절 이동량 합계</th></tr></thead>
-<tbody>
-<tr><th scope="row">UR10e + PowerPick 0 mm</th><td><strong>완료 / 영상</strong></td><td>869.3°</td></tr>
-<tr><th scope="row">UR10e + PowerPick 100 mm</th><td>완료</td><td>917.7°</td></tr>
-<tr><th scope="row">나머지 3개 조합</th><td>적재 미완료</td><td>—</td></tr>
-</tbody>
-</table>
-<a id="preview-trials-link" href="#pallet-lab">Axon 실험실에서 검증 과정 보기</a>
-</div>
-</figure>
-</div>
-</section>
-</div>
-</section>
-<section class="wrap block offerings" aria-labelledby="offerings-title">
-<h2 id="offerings-title">서비스</h2>
-<div class="offering-grid">
-<article class="offering">
-<p class="eyebrow">개인용</p>
-<h3>Axon 실험실</h3>
-<p>물리 시뮬레이션을 활용하는 LLM. 평소 쓰는 말로 질문하고, 어떤 조건을 시험했는지와 계산 결과를 한 화면에서 확인하는 제품입니다.</p>
-<a class="offering-link" href="#lab">검증 사례 보기 <span aria-hidden="true">↗</span></a>
-</article>
-<article class="offering">
-<p class="eyebrow">기업용</p>
-<h3>DX 시뮬레이션</h3>
-<p>공장이나 물류센터를 방문해 담당자와 개선할 공정을 정합니다. 현장의 설비와 작업 조건을 모델링해 변경안을 비교하고 적용까지 함께합니다.</p>
-<a class="offering-link" href="#deployment">기업 도입 절차 보기 <span aria-hidden="true">↗</span></a>
-</article>
-</div>
-</section>
-<section class="wrap block" id="lab" aria-labelledby="lab-title">
-<h2 id="lab-title"><img src="axon-logo.svg" width="100" height="32" alt="Axon Dynamics">Axon 실험실</h2>
-<section class="lab-case" id="pallet-lab" aria-labelledby="pallet-title">
-<h3 class="lab-case-title" id="pallet-title"><span class="lab-case-number">사례 #1</span> 로봇 적재 및 이송 검증</h3>
-<div class="choices" role="group" aria-label="시뮬레이션 선택">
-<button type="button" data-demo="palletizing" aria-pressed="true">로봇 팔레트 적재</button>
-<button type="button" data-demo="incline" aria-pressed="false">경사 이송</button>
-</div>
-<div class="demo-heading">
-<h4 id="demo-title">커피 상자 팔레트 적재 부품 비교</h4>
-<button class="button small" type="button" id="result-play" hidden>시뮬레이션 영상 보기</button>
-</div>
-<div class="lab">
-<div class="response" aria-label="액슨 예시 채팅">
-<div class="chat-log" aria-live="polite">
-<div class="chat-turn">
-<div class="from-user"><p class="label">나</p><p id="sample-question">밀봉한 2.5 kg 커피 상자를 팔레트에 올릴 때, 집기와 배치를 마치면서 관절 이동이 가장 적은 로봇과 흡착 그리퍼 조합을 시뮬레이션으로 찾아줘.</p></div>
-<div class="from-axon" id="incline-chat-answer" hidden><p class="label">액슨</p><p id="incline-answer"></p></div>
-</div>
-<div class="chat-turn" id="pallet-setup">
-<div class="from-axon">
-<p class="label">액슨</p>
-<ul class="chat-progress">
-<li>질문 분석 완료: 2.5 kg 상자 적재, 관절 이동량 비교</li>
-<li>공정 분류 완료: 로봇 팔레트 적재</li>
-<li>시뮬레이션 환경 확정: Isaac Sim</li>
-</ul>
-<div id="chat-part-choice" hidden>
-<p>사용할 부품이 정해지셨나요?</p>
-<button type="button" class="chat-choice" id="chat-no-parts">아니요, 추천해 주세요</button>
-</div>
-</div>
-</div>
-<div class="chat-turn" id="pallet-no-response" hidden>
-<div class="from-user" tabindex="-1"><p class="label">나</p><p>아니요, 추천해 주세요.</p></div>
-<div class="from-axon"><p class="label">액슨</p><ol class="chat-progress" role="status">
-<li id="chat-part-search">부품 구성 파악 및 모델 선택 중</li>
-<li id="chat-run" hidden>Isaac Sim 실행 기록 불러오는 중</li>
-<li id="chat-review" hidden>결과 검토: 적재 성공 여부와 관절 이동량 비교 완료</li>
-</ol></div>
-</div>
-<div class="chat-turn" id="pallet-followup" hidden>
-<div class="from-axon"><p class="label">액슨</p><p id="sample-answer"></p><p id="sample-followup"></p></div>
-</div>
-</div>
-<div class="chat-messages" role="log" aria-label="직접 입력한 대화"></div>
-<form class="chat-compose">
-<input name="message" type="text" aria-label="액슨에게 질문하기" placeholder="액슨에게 질문하기" maxlength="1000" required>
-<button type="submit" class="chat-send" aria-label="보내기"></button>
-</form>
-</div>
-<div class="viewer gripper-view">
-<p class="pallet-result-wait" id="pallet-result-wait" role="status">부품 추천을 요청하면 검증이 시작됩니다.</p>
-<div class="video-legend" id="incline-legend" hidden><span>주황 레인: 마찰계수 0.10</span><span>청록 레인: 마찰계수 0.65</span></div>
-<div id="palletizing-legend" class="demo-equipment" aria-live="polite"><strong id="trial-name"></strong><span id="trial-status"></span></div>
-<p id="trial-assembly" class="demo-equipment"></p>
-<video id="result-video" controls playsinline preload="none" hidden aria-label="로봇 팔레트 적재 비교 영상">
-</video>
-<p class="sample" id="media-status" role="status" hidden></p>
-<details class="demo-conditions" id="incline-conditions" hidden>
-<summary>실험 조건</summary>
-<p>물류 컨베이어의 18° 경사 구간에 12 kg 포장품을 놓고 두 접촉면을 비교했습니다. NVIDIA Isaac Sim의 PhysX 강체 접촉 모델로 이송 정지 시 포장품이 초기 위치를 유지하는지 확인했습니다.</p>
-</details>
-<section id="trial-results" aria-labelledby="trial-results-title" hidden>
-<h4 id="trial-results-title">부품 조합별 결과</h4>
-<p class="demo-equipment">상자 2.5 kg, 동일한 집기 및 배치 위치. 관절 이동량은 여섯 관절이 한 사이클 동안 회전한 각도의 합입니다.</p>
-<div class="trial-scroll">
-<table class="trial-table">
-<thead><tr><th scope="col">부품 조합</th><th scope="col">적재</th><th scope="col">최대 오차</th><th scope="col">관절 이동량</th><th scope="col">영상</th></tr></thead>
-<tbody id="trial-rows"></tbody>
-</table>
-</div>
-</section>
-</div>
-</div>
-</section>
-<section class="lab-case" id="vehicle-lab" aria-labelledby="vehicle-title">
-<h3 class="lab-case-title" id="vehicle-title"><span class="lab-case-number">사례 #2</span> 물류 도크 후진 시야 검증</h3>
-<p class="section-copy">같은 후진 경로에서 시간대와 팔레트 위치를 바꿔 후방 카메라의 시야를 비교합니다.</p>
-<div class="lab">
-<div class="response" aria-label="차량 실험 예시 채팅">
-<div class="chat-log">
-<div class="chat-turn"><div class="from-user"><p class="label">나</p><p>납품 밴이 도크로 후진할 때, 빈 팔레트가 카메라에 몇 미터 앞에서 보일까? 차로 중앙과 가장자리, 낮과 밤을 비교해 줘.</p></div></div>
-<div class="chat-turn"><div class="from-axon">
-<p class="label">Axon</p>
-<ul class="chat-progress">
-<li>질문 분석 완료: 후방 카메라의 팔레트 가시 거리</li>
-<li>공정 분류 완료: 물류 도크 차량 후진</li>
-</ul>
-<button type="button" class="chat-choice" id="dock-start">시험 조건 비교해 주세요</button>
-<ol class="chat-progress" id="dock-progress" role="status" hidden>
-<li id="dock-model-step">차량 모델과 카메라, 비교 조건 선택 중</li>
-<li id="dock-run-step" hidden>BeamNG.tech 실행 기록을 불러오는 중</li>
-<li id="dock-review-step" hidden>결과 검토 완료: 전후 시점과 센서 기록 비교</li>
-</ol>
-</div></div>
-<div id="dock-chat-results" hidden>
-<div class="chat-turn"><div class="from-axon"><p class="label">액슨</p><p>낮에는 중앙과 가장자리 모두 약 6.25 m 떨어진 첫 프레임에서 팔레트가 보였습니다. 별도 조명 없이 촬영한 밤에는 RGB 화면에서 팔레트 윤곽이 훨씬 흐렸습니다. 6.25 m는 시험 시작 거리입니다.</p></div></div>
-<div class="chat-turn"><div class="from-user"><p class="label">나</p><p>야간이나 차로 가장자리도 놓치지 않으려면 어떤 센서를 비교해 볼까?</p></div></div>
-<div class="chat-turn"><div class="from-axon"><p class="label">액슨</p><p>같은 위치에 저조도 광각 카메라를 달고, 범퍼 양쪽에 근거리 센서를 추가한 구성을 다음 시험 후보로 볼 수 있어요. 같은 네 조건에서 팔레트를 처음 감지하는 거리와 화면에서 놓치는 구간을 비교하면 됩니다.</p></div></div>
-</div>
-</div>
-<div class="chat-messages" role="log" aria-label="직접 입력한 차량 시뮬레이션 대화"></div>
-<form class="chat-compose">
-<input name="message" type="text" aria-label="액슨에게 차량 시뮬레이션 질문하기" placeholder="액슨에게 질문하기" maxlength="1000" required>
-<button type="submit" class="chat-send" aria-label="보내기"></button>
-</form>
-</div>
-<div class="viewer vehicle-view">
-<div class="vehicle-plan">
-<h4>도크 후진 영상 및 센서 기록</h4>
-<p id="dock-wait">시험 조건 비교를 요청하면 검증이 시작됩니다.</p>
-<div id="dock-results" hidden>
-<div class="dock-controls">
-<label for="dock-case">시험 조건</label>
-<select id="dock-case">
-<option value="day-center">낮 / 중앙</option>
-<option value="day-edge">낮 / 가장자리</option>
-<option value="night-center">밤 / 중앙</option>
-<option value="night-edge">밤 / 가장자리</option>
-</select>
-</div>
-<video id="dock-video" controls playsinline preload="none" aria-label="후방 카메라, 외부 시점, 깊이 화면과 센서 로그"></video>
-<dl class="dock-telemetry">
-<div><dt>기록 시각</dt><dd id="dock-time">—</dd></div>
-<div><dt>카메라와 팔레트의 종방향 간격</dt><dd id="dock-gap">—</dd></div>
-<div><dt>화면 중앙 깊이 원시값</dt><dd id="dock-depth">—</dd></div>
-</dl>
-<p id="dock-data-status" role="status" hidden></p>
-</div>
-</div>
-</div>
-</div>
-</section>
-</section>
-<section id="product" class="workflow"><div class="wrap block">
-<p class="eyebrow">Axon 실험실</p><h2>질문에서 시뮬레이션 결과까지</h2>
-<p class="section-copy">“팔레트가 500 kg이면 지지대가 얼마나 휘어?” Axon은 질문에서 하중과 검토 대상을 읽고, 구조 해석에 맞는 모델을 고른 뒤 계산에 사용한 조건과 결과를 함께 보여주는 구조로 설계하고 있습니다.</p>
-<div class="steps">
-<article><b>질문 분석</b><p>자연어 질문에서 작업 조건, 제약, 확인할 결과를 추출합니다.</p></article>
-<article><b>산업과 공정 분류</b><p>기업의 공정 맥락과 검토할 물리 현상을 파악합니다.</p></article>
-<article><b>모델 선택</b><p>재료, 형상, 하중에 맞는 모델을 고릅니다.</p></article>
-<article><b>서버 실행 및 검토</b><p>설정한 조건으로 시뮬레이션을 실행하고 결과를 검토합니다.</p></article>
-<article><b>답변 및 결과 화면</b><p>실험 조건과 계산 결과를 설명하고 결과 화면을 함께 제공합니다.</p></article>
-</div></div></section>
-<section class="wrap block use-cases" aria-labelledby="use-case-title">
-<h2 id="use-case-title">제조와 물류 현장의 시뮬레이션 사례</h2>
-<div class="steps case-studies">
-<article>
-<p class="label">BMW Group</p>
-<h3>공장을 짓기 전에 로봇 배치를 검증</h3>
-<p>헝가리 데브레첸 공장은 양산에 앞서 차체 공정의 각 단계를 디지털 트윈에서 시험했습니다. 약 1,000대의 로봇을 어디에 배치할지 검토하고, 검증한 생산 라인 배치를 실제 공장에 반영했습니다.</p>
-<a href="https://www.bmwgroup.com/en/news/general/2025/series-production-of-the-BMW-iX3.html">BMW Group 발표</a>
-</article>
-<article>
-<p class="label">IDC</p>
-<h3>운영 중인 소포 분류 설비의 제어 교체</h3>
-<p>규격이 제각각인 소포를 가상으로 투입해 분류기 제어 로직을 현장에 가기 전에 시험했습니다. 개조와 시운전은 5주 만에 끝났습니다. 현장 시운전만 진행한 유사 프로젝트는 8주가 걸렸습니다.</p>
-<a href="https://resources.sw.siemens.com/en-GB/case-study-idc/">Siemens 사례</a>
-</article>
-<article>
-<p class="label">Hugo Beck</p>
-<h3>주문 크기에 맞춰 봉투를 만드는 포장기</h3>
-<p>상품 크기에 맞게 종이 봉투를 만드는 장비를 제작 전에 디지털 트윈으로 시험했습니다. 조립 단계의 장비 시운전 시간이 절반으로 줄었습니다.</p>
-<a href="https://references.siemens.com/en/reference/hugo-beck?id=RMWf0a3e641-aa0d-495e-8362-2c1c14879073_1691398814687">Siemens 사례</a>
-</article>
-</div>
-</section>
-<section id="deployment" class="wrap block">
-<p class="eyebrow">기업 도입</p>
-<h2>현장 미팅부터 적용까지</h2>
-<p class="section-copy">첫 미팅에서는 작업을 직접 보고, 현장 담당자와 가장 먼저 손볼 공정 하나를 정합니다.</p>
-<ol class="dx-flow">
-<li><h3>현장 방문</h3><p>설비와 작업 동선을 살펴보고, 문제가 언제 반복되는지 듣습니다.</p></li>
-<li><h3>공정 진단</h3><p>도면과 실제 작업 조건으로 현재 공정을 모델링합니다.</p></li>
-<li><h3>파일럿 검증</h3><p>하중이나 설비 설정을 바꿔보고, 기존 조건과 결과를 비교합니다.</p></li>
-<li><h3>현장 적용</h3><p>검증한 조건을 기존 설비에 적용하고, 담당자와 변경 전후를 확인합니다.</p></li>
-</ol>
-<a class="button" href="#lab">공정 검증 사례 보기</a>
-<a class="dx-link" href="#product">사내용 전용 LLM 보기</a>
-</section>
-<section id="about" class="wrap block about">
-<div><p class="eyebrow">회사 소개</p><h2><img src="axon-logo.svg" width="274" height="88" alt="Axon Dynamics"></h2></div>
-<div><p>Axon Dynamics는 언어 모델과 물리 시뮬레이션을 연결하는 산업용 AI를 개발합니다. 공장과 물류센터를 직접 방문해 담당자와 먼저 시험할 공정을 정하고, 실제 설비의 치수와 작업 조건을 반영해 변경안을 비교합니다. 프로젝트에서 쌓인 공정 기준과 검증 결과는 고객사 팀이 사내 Axon에서 다시 활용할 수 있도록 구성합니다.</p></div>
-</section>
-<section class="simulators" aria-labelledby="simulators-title">
-<div class="wrap simulator-heading">
-<div><h2 id="simulators-title">시뮬레이션 도구</h2></div>
-</div>
-<div class="simulator-strip" aria-label="시뮬레이션 도구 로고">
-<div class="simulator-track">
-<ul class="simulator-logos">
-<li><img src="logos/unity.svg" alt="">Unity</li>
-<li><img src="logos/isaac.svg" alt="">NVIDIA Isaac Sim</li>
-<li><img class="beamng-logo" src="logos/beamng-tech.svg#bng-tech-white" alt="BeamNG.tech"></li>
-<li><img class="wordmark" src="logos/mujoco.svg" alt="MuJoCo"></li>
-<li><img src="logos/gazebo.png" alt="">Gazebo</li>
-<li><img src="logos/webots.png" alt="">Webots</li>
-<li><img src="logos/coppelia.png" alt="">CoppeliaSim</li>
-<li><img src="logos/unreal.svg" alt="">Unreal Engine</li>
-<li><img src="logos/ansys.png" alt="">Ansys</li>
-<li><img src="logos/comsol.png" alt="">COMSOL</li>
-<li><img src="logos/openfoam.png" alt="">OpenFOAM</li>
-</ul>
-</div>
-</div>
-</section>
-</main>
-<footer id="contact"><div class="wrap nav"><a class="brand" href="#top"><img src="axon-logo.svg" width="137" height="44" alt="Axon Dynamics"></a><div><a href="#about">회사 소개</a><a href="#lab">Axon 실험실</a><a href="mailto:gusdn555@gmail.com">문의 / gusdn555@gmail.com</a></div></div></footer>
-</body></html>
+  <svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="ico-send" viewBox="0 0 24 24">
+        <path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ico-play" viewBox="0 0 24 24">
+        <path d="M8 5.5v13l11-6.5z" fill="currentColor"/>
+      </symbol>
+      <symbol id="ico-arrow-up-right" viewBox="0 0 24 24">
+        <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ico-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ico-check" viewBox="0 0 24 24">
+        <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ico-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M4.5 7l7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
 
+  <header id="top" class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Axon Dynamics 홈">
+        <img src="axon-logo.svg" width="137" height="44" alt="Axon Dynamics">
+      </a>
+      <nav aria-label="주 메뉴">
+        <a href="#lab">Axon 실험실</a>
+        <a href="#services">서비스</a>
+        <a href="#deployment">기업 도입</a>
+        <a href="#about">회사 소개</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="#lab">실험 시작</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero: 10-second immediate product comprehension -->
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap hero-shell">
+        <div class="hero-top">
+          <div class="hero-heading">
+            <h1 id="title">시뮬레이션으로 답하는 AI</h1>
+            <p class="hero-lead">질문에서 실험 조건을 정리하고, 실제 시뮬레이션 장면과 후보 비교 결과로 답합니다.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#lab">실험 시작</a>
+            <a class="btn btn-ghost" href="mailto:gusdn555@gmail.com">도입 문의</a>
+          </div>
+        </div>
+
+        <section class="axon-window hero-window" aria-labelledby="preview-chat-title">
+          <div class="window-bar">
+            <div class="window-brand">
+              <img src="axon-mark.svg" width="22" height="22" alt="">
+              <h2 id="preview-chat-title">Axon 실험실</h2>
+            </div>
+            <span class="window-meta">로봇 팔레트 적재 비교</span>
+          </div>
+
+          <div class="window-grid hero-workspace">
+            <div class="window-chat preview-chat" aria-label="질문과 답변 미리보기">
+              <div class="chat-stream">
+                <div class="chat-turn">
+                  <div class="bubble from-user">
+                    <p>커피 상자 적재에 쓸 로봇과 흡착 그리퍼를 비교해줘</p>
+                  </div>
+                </div>
+                <div class="chat-turn">
+                  <div class="bubble from-axon">
+                    <p class="bubble-author">Axon</p>
+                    <p>2.5 kg 상자로 5개 조합을 시험했습니다. 적재를 마친 두 조합 중 <strong class="metric-mint">UR10e + PowerPick 0 mm</strong>의 관절 이동량이 <strong class="metric-mint">869.3°</strong>로 가장 적었고, 100 mm 조합보다 48.4° 줄었습니다.</p>
+                    <ul class="mini-steps" aria-label="진행 요약">
+                      <li><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-check"/></svg>조건 정리 완료</li>
+                      <li><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-check"/></svg>Isaac Sim 5개 조합 비교</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="chat-messages" role="log" aria-label="Axon 실험실 대화"></div>
+              </div>
+
+              <form class="chat-compose">
+                <input name="message" type="text" aria-label="Axon 실험실에 질문하기" placeholder="Axon에게 물리 조건을 질문해 보세요" maxlength="1000" required>
+                <button type="submit" class="icon-btn send-btn" aria-label="보내기" title="보내기">
+                  <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-send"/></svg>
+                </button>
+              </form>
+            </div>
+
+            <figure class="window-stage hero-preview">
+              <figcaption class="stage-bar">
+                <span class="stage-title">시뮬레이션 촬영 결과</span>
+                <span class="stage-engine">Isaac Sim</span>
+              </figcaption>
+
+              <div class="video-frame" data-video-frame>
+                <video id="hero-video" playsinline muted preload="metadata" poster="media/warehouse-palletizing.jpg" aria-label="Isaac Sim 창고에서 컨베이어의 상자를 팔레트에 옮기는 로봇 영상">
+                  <source src="media/warehouse-palletizing.mp4" type="video/mp4">
+                </video>
+                <button type="button" class="video-play-overlay" data-play-target="hero-video" aria-label="시뮬레이션 영상 재생">
+                  <span class="play-ring"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-play"/></svg></span>
+                </button>
+              </div>
+
+              <div class="preview-comparison">
+                <div class="comparison-head">
+                  <span>동일한 2.5 kg 상자 5개 조합 비교</span>
+                  <a id="preview-trials-link" href="#pallet-lab">직접 검증해 보기 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-arrow-right"/></svg></a>
+                </div>
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th scope="col">조합</th>
+                      <th scope="col">적재 결과</th>
+                      <th scope="col" class="num">관절 이동량 합계</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="is-winner">
+                      <th scope="row">UR10e + PowerPick 0 mm</th>
+                      <td><span class="status-mint">완료 (추천)</span></td>
+                      <td class="num metric-mint">869.3°</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">UR10e + PowerPick 100 mm</th>
+                      <td>완료</td>
+                      <td class="num">917.7°</td>
+                    </tr>
+                    <tr class="is-muted">
+                      <th scope="row">나머지 3개 조합</th>
+                      <td>적재 미완료</td>
+                      <td class="num">—</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </figure>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Interactive Lab Section: Case #1 & Case #2 unified -->
+    <section class="wrap section lab-section" id="lab" aria-labelledby="lab-title">
+      <div class="section-head reveal">
+        <div>
+          <p class="section-kicker">Axon 실험실</p>
+          <h2 id="lab-title">직접 눌러서 진행해 보는 검증 사례</h2>
+        </div>
+        <p class="section-desc">아래 두 사례에서 추천 요청이나 조건 비교 버튼을 누르면, Axon이 모델을 고르고 실제 촬영 영상과 수치표를 열어줍니다.</p>
+      </div>
+
+      <!-- Case #1: Robot Palletizing & Incline -->
+      <article class="lab-case reveal" id="pallet-lab" aria-labelledby="pallet-title">
+        <div class="case-header">
+          <div class="case-heading">
+            <span class="case-index">사례 #1</span>
+            <h3 id="pallet-title">로봇 적재 및 이송 검증</h3>
+          </div>
+          <div class="segmented" role="group" aria-label="로봇 검증 시나리오 선택">
+            <button type="button" data-demo="palletizing" aria-pressed="true">로봇 팔레트 적재</button>
+            <button type="button" data-demo="incline" aria-pressed="false">경사 이송</button>
+          </div>
+        </div>
+
+        <div class="axon-window lab-window">
+          <div class="window-bar">
+            <div class="window-brand">
+              <img src="axon-mark.svg" width="20" height="20" alt="">
+              <h4 id="demo-title">커피 상자 팔레트 적재 부품 비교</h4>
+            </div>
+            <button class="btn btn-mint-soft btn-xs" type="button" id="result-play" hidden>
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-play"/></svg>
+              <span>영상 재생</span>
+            </button>
+          </div>
+
+          <div class="window-grid lab-grid">
+            <div class="window-chat response" aria-label="로봇 검증 대화">
+              <div class="chat-stream">
+                <div class="chat-log" aria-live="polite">
+                  <div class="chat-turn">
+                    <div class="bubble from-user">
+                      <p class="bubble-author">나</p>
+                      <p id="sample-question">밀봉한 2.5 kg 커피 상자를 팔레트에 올릴 때, 집기와 배치를 마치면서 관절 이동이 가장 적은 로봇과 흡착 그리퍼 조합을 시뮬레이션으로 찾아줘.</p>
+                    </div>
+                    <div class="bubble from-axon" id="incline-chat-answer" hidden>
+                      <p class="bubble-author">Axon</p>
+                      <p id="incline-answer"></p>
+                    </div>
+                  </div>
+
+                  <div class="chat-turn" id="pallet-setup">
+                    <div class="bubble from-axon">
+                      <p class="bubble-author">Axon</p>
+                      <ul class="chat-progress">
+                        <li>질문 분석 완료: 2.5 kg 상자 적재, 관절 이동량 비교</li>
+                        <li>공정 분류 완료: 로봇 팔레트 적재</li>
+                        <li>시뮬레이션 환경 확정: Isaac Sim</li>
+                      </ul>
+                      <div id="chat-part-choice" hidden>
+                        <p class="prompt-q">사용할 부품이 정해지셨나요?</p>
+                        <button type="button" class="chat-choice" id="chat-no-parts">아니요, 추천해 주세요</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="chat-turn" id="pallet-no-response" hidden>
+                    <div class="bubble from-user" tabindex="-1">
+                      <p class="bubble-author">나</p>
+                      <p>아니요, 추천해 주세요.</p>
+                    </div>
+                    <div class="bubble from-axon">
+                      <p class="bubble-author">Axon</p>
+                      <ol class="chat-progress" role="status">
+                        <li id="chat-part-search">부품 구성 파악 및 모델 선택 중</li>
+                        <li id="chat-run" hidden>Isaac Sim 실행 기록 불러오는 중</li>
+                        <li id="chat-review" hidden>결과 검토: 적재 성공 여부와 관절 이동량 비교 완료</li>
+                      </ol>
+                    </div>
+                  </div>
+
+                  <div class="chat-turn" id="pallet-followup" hidden>
+                    <div class="bubble from-axon">
+                      <p class="bubble-author">Axon</p>
+                      <p id="sample-answer"></p>
+                      <p id="sample-followup"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="chat-messages" role="log" aria-label="직접 입력한 대화"></div>
+              </div>
+
+              <form class="chat-compose">
+                <input name="message" type="text" aria-label="Axon에게 질문하기" placeholder="Axon에게 질문하기" maxlength="1000" required>
+                <button type="submit" class="icon-btn send-btn" aria-label="보내기" title="보내기">
+                  <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-send"/></svg>
+                </button>
+              </form>
+            </div>
+
+            <div class="window-stage viewer gripper-view">
+              <div class="wait-state" id="pallet-result-wait" role="status">
+                <span class="wait-indicator" aria-hidden="true"></span>
+                <p id="pallet-wait-text">왼쪽 대화에서 부품 추천을 요청하면 검증 영상과 비교표가 열립니다.</p>
+              </div>
+
+              <div class="video-legend" id="incline-legend" hidden>
+                <span class="legend-orange">주황 레인: 마찰계수 0.10</span>
+                <span class="legend-mint">청록 레인: 마찰계수 0.65</span>
+              </div>
+
+              <div id="palletizing-legend" class="equipment-bar" aria-live="polite" hidden>
+                <strong id="trial-name"></strong>
+                <span id="trial-status" class="status-pill"></span>
+              </div>
+              <p id="trial-assembly" class="equipment-note" hidden></p>
+
+              <div class="video-frame" id="result-video-frame" hidden>
+                <video id="result-video" controls playsinline preload="none" hidden aria-label="로봇 팔레트 적재 비교 영상"></video>
+              </div>
+              <p class="media-status" id="media-status" role="status" hidden></p>
+
+              <details class="demo-conditions" id="incline-conditions" hidden>
+                <summary>실험 조건 보기</summary>
+                <p>물류 컨베이어의 18° 경사 구간에 12 kg 포장품을 놓고 두 접촉면을 비교했습니다. NVIDIA Isaac Sim의 PhysX 강체 접촉 모델로 이송 정지 시 포장품이 초기 위치를 유지하는지 확인했습니다.</p>
+              </details>
+
+              <section id="trial-results" class="trial-section" aria-labelledby="trial-results-title" hidden>
+                <div class="trial-head">
+                  <h5 id="trial-results-title">부품 조합별 결과</h5>
+                  <p>상자 2.5 kg, 동일 집기 및 배치 위치 기준 여섯 관절 회전 각도 합계</p>
+                </div>
+                <div class="table-scroll">
+                  <table class="data-table trial-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">부품 조합</th>
+                        <th scope="col">적재</th>
+                        <th scope="col" class="num">최대 오차</th>
+                        <th scope="col" class="num">관절 이동량</th>
+                        <th scope="col" class="act">영상</th>
+                      </tr>
+                    </thead>
+                    <tbody id="trial-rows"></tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Case #2: Logistics Dock Reversing Visibility -->
+      <article class="lab-case reveal" id="vehicle-lab" aria-labelledby="vehicle-title">
+        <div class="case-header">
+          <div class="case-heading">
+            <span class="case-index">사례 #2</span>
+            <h3 id="vehicle-title">물류 도크 후진 시야 검증</h3>
+          </div>
+          <p class="case-sub">같은 후진 경로에서 시간대와 팔레트 위치를 바꿔 후방 카메라 시야를 비교합니다.</p>
+        </div>
+
+        <div class="axon-window lab-window">
+          <div class="window-bar">
+            <div class="window-brand">
+              <img src="axon-mark.svg" width="20" height="20" alt="">
+              <h4>도크 후진 영상 및 센서 기록</h4>
+            </div>
+            <span class="window-meta">BeamNG.tech</span>
+          </div>
+
+          <div class="window-grid lab-grid">
+            <div class="window-chat response" aria-label="차량 시야 검증 대화">
+              <div class="chat-stream">
+                <div class="chat-log" aria-live="polite">
+                  <div class="chat-turn">
+                    <div class="bubble from-user">
+                      <p class="bubble-author">나</p>
+                      <p>납품 밴이 도크로 후진할 때, 빈 팔레트가 카메라에 몇 미터 앞에서 보일까? 차로 중앙과 가장자리, 낮과 밤을 비교해 줘.</p>
+                    </div>
+                  </div>
+                  <div class="chat-turn">
+                    <div class="bubble from-axon">
+                      <p class="bubble-author">Axon</p>
+                      <ul class="chat-progress">
+                        <li>질문 분석 완료: 후방 카메라의 팔레트 가시 거리</li>
+                        <li>공정 분류 완료: 물류 도크 차량 후진</li>
+                      </ul>
+                      <button type="button" class="chat-choice" id="dock-start">시험 조건 비교해 주세요</button>
+                      <ol class="chat-progress" id="dock-progress" role="status" hidden>
+                        <li id="dock-model-step">차량 모델과 카메라, 비교 조건 선택 중</li>
+                        <li id="dock-run-step" hidden>BeamNG.tech 실행 기록을 불러오는 중</li>
+                        <li id="dock-review-step" hidden>결과 검토 완료: 전후 시점과 센서 기록 비교</li>
+                      </ol>
+                    </div>
+                  </div>
+                  <div id="dock-chat-results" hidden>
+                    <div class="chat-turn">
+                      <div class="bubble from-axon">
+                        <p class="bubble-author">Axon</p>
+                        <p>낮에는 중앙과 가장자리 모두 약 <strong class="metric-mint">6.25 m</strong> 떨어진 첫 프레임에서 팔레트가 보였습니다. 별도 조명 없이 촬영한 밤에는 RGB 화면에서 팔레트 윤곽이 훨씬 흐렸습니다. 6.25 m는 시험 시작 거리입니다.</p>
+                      </div>
+                    </div>
+                    <div class="chat-turn">
+                      <div class="bubble from-user">
+                        <p class="bubble-author">나</p>
+                        <p>야간이나 차로 가장자리도 놓치지 않으려면 어떤 센서를 비교해 볼까?</p>
+                      </div>
+                    </div>
+                    <div class="chat-turn">
+                      <div class="bubble from-axon">
+                        <p class="bubble-author">Axon</p>
+                        <p>같은 위치에 저조도 광각 카메라를 달고, 범퍼 양쪽에 근거리 센서를 추가한 구성을 다음 시험 후보로 볼 수 있어요. 같은 네 조건에서 팔레트를 처음 감지하는 거리와 화면에서 놓치는 구간을 비교하면 됩니다.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="chat-messages" role="log" aria-label="직접 입력한 차량 시뮬레이션 대화"></div>
+              </div>
+
+              <form class="chat-compose">
+                <input name="message" type="text" aria-label="Axon에게 차량 시뮬레이션 질문하기" placeholder="Axon에게 질문하기" maxlength="1000" required>
+                <button type="submit" class="icon-btn send-btn" aria-label="보내기" title="보내기">
+                  <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-send"/></svg>
+                </button>
+              </form>
+            </div>
+
+            <div class="window-stage viewer vehicle-view">
+              <div class="wait-state" id="dock-wait" role="status">
+                <span class="wait-indicator" aria-hidden="true"></span>
+                <p id="dock-wait-text">왼쪽 대화에서 시험 조건 비교를 요청하면 영상과 센서 기록이 열립니다.</p>
+              </div>
+
+              <div id="dock-results" class="dock-results" hidden>
+                <div class="dock-toolbar">
+                  <label for="dock-case">시험 조건 선택</label>
+                  <select id="dock-case">
+                    <option value="day-center">낮 / 중앙</option>
+                    <option value="day-edge">낮 / 가장자리</option>
+                    <option value="night-center">밤 / 중앙</option>
+                    <option value="night-edge">밤 / 가장자리</option>
+                  </select>
+                </div>
+
+                <div class="video-frame">
+                  <video id="dock-video" controls playsinline preload="none" aria-label="후방 카메라, 외부 시점, 깊이 화면과 센서 로그"></video>
+                </div>
+
+                <dl class="dock-telemetry">
+                  <div>
+                    <dt>기록 시각</dt>
+                    <dd id="dock-time">—</dd>
+                  </div>
+                  <div>
+                    <dt>카메라와 팔레트의 종방향 간격</dt>
+                    <dd id="dock-gap" class="metric-mint">—</dd>
+                  </div>
+                  <div>
+                    <dt>화면 중앙 깊이 원시값</dt>
+                    <dd id="dock-depth">—</dd>
+                  </div>
+                </dl>
+                <p id="dock-data-status" class="media-status" role="status" hidden></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Services: Personal Lab vs Enterprise DX Simulation -->
+    <section class="section section-tinted" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">서비스</p>
+            <h2 id="services-title">개인의 실험부터 현장의 공정 검증까지</h2>
+          </div>
+          <p class="section-desc">사용 목적에 따라 브라우저에서 바로 확인하는 Axon 실험실과 현장 맞춤형 DX 시뮬레이션으로 나뉩니다.</p>
+        </div>
+
+        <div class="offering-grid reveal">
+          <article class="offering-card is-accent">
+            <span class="card-tag">개인 및 연구자</span>
+            <h3>Axon 실험실</h3>
+            <p>물리 시뮬레이션을 활용하는 대화형 AI입니다. 평소 쓰는 말로 조건을 물으면, 시험 구성과 결과 수치, 영상을 한 화면에서 바로 비교합니다.</p>
+            <a class="text-link" href="#lab">
+              <span>실험 사례 보기</span>
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-arrow-up-right"/></svg>
+            </a>
+          </article>
+
+          <article class="offering-card">
+            <span class="card-tag">기업 및 현장 팀</span>
+            <h3>DX 시뮬레이션</h3>
+            <p>공장과 물류센터를 직접 방문해 개선할 공정을 선정합니다. 실제 설비 치수와 작업 조건을 모델링해 변경안을 사전 검증하고, 결과를 사내 전용 LLM으로 이어갑니다.</p>
+            <a class="text-link" href="#deployment">
+              <span>기업 도입 절차 보기</span>
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-arrow-up-right"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Enterprise Deployment Flow & Private LLM -->
+    <section class="wrap section" id="deployment" aria-labelledby="deployment-title">
+      <div class="section-head reveal">
+        <div>
+          <p class="section-kicker">DX 시뮬레이션 도입</p>
+          <h2 id="deployment-title">현장 방문부터 적용과 사내 전용 LLM까지</h2>
+        </div>
+        <p class="section-desc">첫 미팅에서는 작업 현장을 직접 보고, 현장 담당자와 가장 먼저 검증할 공정 하나를 함께 정합니다.</p>
+      </div>
+
+      <ol class="dx-flow reveal">
+        <li>
+          <span class="step-num">01</span>
+          <h3>현장 방문</h3>
+          <p>설비와 작업 동선을 직접 확인하고, 문제가 반복되는 구간과 제약 조건을 정리합니다.</p>
+        </li>
+        <li>
+          <span class="step-num">02</span>
+          <h3>공정 진단</h3>
+          <p>도면과 실제 작업 조건을 바탕으로 현재 공정을 물리 시뮬레이션 환경에 모델링합니다.</p>
+        </li>
+        <li>
+          <span class="step-num">03</span>
+          <h3>파일럿 검증</h3>
+          <p>하중, 부품 조합, 설비 설정을 바꿔가며 기존 조건과 후보안의 차이를 수치와 영상으로 비교합니다.</p>
+        </li>
+        <li>
+          <span class="step-num">04</span>
+          <h3>현장 적용</h3>
+          <p>검증을 마친 조건을 실제 설비에 반영하고, 담당자와 변경 전후의 동작을 함께 확인합니다.</p>
+        </li>
+      </ol>
+
+      <div class="private-llm-card reveal">
+        <div class="private-llm-copy">
+          <p class="section-kicker">사내 전용 LLM 활용</p>
+          <h3>검증한 공정 기준을 우리 팀만의 Axon으로</h3>
+          <p>파일럿 검증 과정에서 축적된 설비 치수, 안전 기준, 시뮬레이션 조건과 비교 결과를 고객사 전용 환경에 정리합니다. 이후 현장 담당자가 새로운 품목이나 배치 변경을 검토할 때, 사내 Axon에 질문해 기존 기준과 시뮬레이션 근거를 바로 확인할 수 있습니다.</p>
+        </div>
+        <div class="private-llm-actions">
+          <a class="btn btn-primary" href="mailto:gusdn555@gmail.com">도입 문의</a>
+          <a class="btn btn-ghost" href="#lab">검증 사례 보기</a>
+        </div>
+      </div>
+
+      <!-- Verified External Industry References -->
+      <div class="industry-refs reveal" aria-labelledby="use-case-title">
+        <div class="refs-head">
+          <h3 id="use-case-title">제조와 물류 현장의 시뮬레이션 참고 사례</h3>
+          <p>실제 설비를 바꾸기 전 디지털 트윈으로 공정을 검증한 공개 사례입니다.</p>
+        </div>
+        <div class="refs-grid">
+          <article class="ref-card">
+            <span class="ref-source">BMW Group</span>
+            <h4>공장을 짓기 전에 로봇 배치를 검증</h4>
+            <p>헝가리 데브레첸 공장은 양산에 앞서 차체 공정의 각 단계를 디지털 트윈에서 시험했습니다. 약 1,000대의 로봇 배치를 사전에 검토해 실제 생산 라인에 반영했습니다.</p>
+            <a href="https://www.bmwgroup.com/en/news/general/2025/series-production-of-the-BMW-iX3.html" target="_blank" rel="noopener noreferrer">BMW Group 발표 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-arrow-up-right"/></svg></a>
+          </article>
+          <article class="ref-card">
+            <span class="ref-source">IDC</span>
+            <h4>운영 중인 소포 분류 설비의 제어 교체</h4>
+            <p>규격이 제각각인 소포를 가상으로 투입해 분류기 제어 로직을 현장에 가기 전에 시험했습니다. 개조와 시운전은 5주 만에 끝났고, 현장 시운전만 진행한 유사 프로젝트는 8주가 걸렸습니다.</p>
+            <a href="https://resources.sw.siemens.com/en-GB/case-study-idc/" target="_blank" rel="noopener noreferrer">Siemens 사례 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-arrow-up-right"/></svg></a>
+          </article>
+          <article class="ref-card">
+            <span class="ref-source">Hugo Beck</span>
+            <h4>주문 크기에 맞춰 봉투를 만드는 포장기</h4>
+            <p>상품 크기에 맞게 종이 봉투를 만드는 장비를 제작 전에 디지털 트윈으로 시험했습니다. 조립 단계의 장비 시운전 시간이 절반으로 줄었습니다.</p>
+            <a href="https://references.siemens.com/en/reference/hugo-beck?id=RMWf0a3e641-aa0d-495e-8362-2c1c14879073_1691398814687" target="_blank" rel="noopener noreferrer">Siemens 사례 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-arrow-up-right"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Company Intro & Seamless Simulator Marquee -->
+    <section class="section section-tinted about-section" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid reveal">
+        <div class="about-brand-panel">
+          <p class="section-kicker" id="about-title">회사 소개</p>
+          <div class="about-logo-stage">
+            <img src="axon-logo.svg" width="240" height="77" alt="Axon Dynamics">
+          </div>
+          <a class="contact-pill" href="mailto:gusdn555@gmail.com">
+            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-mail"/></svg>
+            <span>gusdn555@gmail.com</span>
+          </a>
+        </div>
+
+        <div class="about-copy">
+          <h3>언어 모델과 물리 시뮬레이션을 연결하는 산업용 AI</h3>
+          <p>Axon Dynamics는 질문에서 물리 조건을 추출하고 실제 시뮬레이션 검증으로 답하는 AI를 개발합니다. 개인과 연구자는 Axon 실험실에서 곧바로 조건을 비교할 수 있고, 기업은 현장 방문과 공정 모델링을 거쳐 검증 기준을 사내 전용 Axon에 축적할 수 있습니다.</p>
+          <p class="about-contact-line">공정 시뮬레이션 검증이나 사내 전용 도입 문의는 <a href="mailto:gusdn555@gmail.com">gusdn555@gmail.com</a>으로 보내 주세요.</p>
+        </div>
+      </div>
+
+      <div class="simulators" aria-labelledby="simulators-title">
+        <div class="wrap simulator-heading">
+          <h3 id="simulators-title">연동 및 활용 시뮬레이션 환경</h3>
+        </div>
+        <div class="simulator-strip" aria-label="시뮬레이션 도구 로고">
+          <div class="simulator-track">
+            <ul class="simulator-logos">
+              <li><img src="logos/isaac.svg" alt=""><span>NVIDIA Isaac Sim</span></li>
+              <li><img src="logos/unity.svg" alt=""><span>Unity</span></li>
+              <li><img class="beamng-logo" src="logos/beamng-tech.svg#bng-tech-white" alt="BeamNG.tech"></li>
+              <li><img class="wordmark" src="logos/mujoco.svg" alt="MuJoCo"></li>
+              <li><img src="logos/gazebo.png" alt=""><span>Gazebo</span></li>
+              <li><img src="logos/webots.png" alt=""><span>Webots</span></li>
+              <li><img src="logos/coppelia.png" alt=""><span>CoppeliaSim</span></li>
+              <li><img src="logos/unreal.svg" alt=""><span>Unreal Engine</span></li>
+              <li><img src="logos/ansys.png" alt=""><span>Ansys</span></li>
+              <li><img src="logos/comsol.png" alt=""><span>COMSOL</span></li>
+              <li><img src="logos/openfoam.png" alt=""><span>OpenFOAM</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top" aria-label="Axon Dynamics 맨 위로">
+        <img src="axon-logo.svg" width="124" height="40" alt="Axon Dynamics">
+      </a>
+      <div class="footer-links">
+        <a href="#lab">Axon 실험실</a>
+        <a href="#services">서비스</a>
+        <a href="#deployment">기업 도입</a>
+        <a href="#about">회사 소개</a>
+        <a class="footer-mail" href="mailto:gusdn555@gmail.com">gusdn555@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
