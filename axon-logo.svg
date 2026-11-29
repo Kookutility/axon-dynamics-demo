@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 38" role="img" aria-label="Axon Dynamics">
-  <!-- 2026 Precision Split-Vector Monogram -->
-  <g transform="translate(1, 1)">
-    <path fill="#f2f7f8" d="M2 33 15.2 4h5.6l3.3 7.2-5.4 2.6-1.1-2.5L8.2 33z"/>
-    <path fill="#74f5d9" d="M25.6 14.6 34 33h-6.2l-2.3-5.2h-9.2l2.2-4.8h4.8l-2-4.5 4.3-2.1z"/>
+  <!-- 2026 Precision Split-Vector Monogram (All Mint) -->
+  <g transform="translate(1, 1)" fill="#74f5d9">
+    <path d="M2 33 15.2 4h5.6l3.3 7.2-5.4 2.6-1.1-2.5L8.2 33z"/>
+    <path d="M25.6 14.6 34 33h-6.2l-2.3-5.2h-9.2l2.2-4.8h4.8l-2-4.5 4.3-2.1z"/>
   </g>
-  <!-- Pure-Vector Geometric AXON Wordmark (flush-aligned with DYNAMICS) -->
-  <g fill="#f2f7f8" transform="translate(46, 6.5)">
+  <!-- Pure-Vector Geometric AXON Wordmark (All Mint) -->
+  <g fill="#74f5d9" transform="translate(46, 6.5)">
     <!-- A -->
     <path d="M0 15.5 6.4 0h3.1l6.4 15.5h-3.1l-1.4-3.6H4.5l-1.4 3.6zm5.5-6.1h4.9L7.95 3.1z"/>
     <!-- X -->
@@ -15,8 +15,8 @@
     <!-- N -->
     <path d="M69.2 0h2.9l8.2 10.6V0h2.9v15.5h-2.7L72.1 4.7v10.8h-2.9z"/>
   </g>
-  <!-- Wide-Tracked Geometric DYNAMICS Sub-wordmark (exact x=46.5..129.2 flush alignment) -->
-  <g fill="#8fa3ad" transform="translate(46.5, 26.8)">
+  <!-- Wide-Tracked Geometric DYNAMICS Sub-wordmark (All Mint) -->
+  <g fill="#74f5d9" opacity=".76" transform="translate(46.5, 26.8)">
     <path d="M0 0h2.5c2.1 0 3.4 1.2 3.4 3.15S4.6 6.3 2.5 6.3H0zm1.1 1v4.3h1.3c1.5 0 2.3-.8 2.3-2.15S3.9 1 2.4 1z"/>
     <path d="M11.2 0h1.2l1.8 2.9L16 0h1.2l-2.4 3.8v2.5h-1.1V3.8z"/>
     <path d="M22.8 0h1.1l3.4 4.5V0h1.1v6.3h-1l-3.5-4.6v4.6h-1.1z"/>
