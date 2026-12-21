@@ -84,7 +84,7 @@ function seekTo(time) {
   if (film.readyState >= 1) film.currentTime = time;
 }
 const arenas = {
-  dance: { label: '휴머노이드 리듬 댄스 병렬 학습 데모', context: '휴머노이드 169대', duration: 5.92 },
+  dance: { label: '휴머노이드 리듬 댄스 병렬 학습 데모', context: '휴머노이드 1,024대 기준', duration: 5.92 },
   go1: { label: 'Go1 물구나무서기 병렬 학습 중계 다시보기', context: 'Go1 · 1,024개 환경 병렬 학습', duration: 4.56 }
 };
 function showExample(parallel, autoplay) {
