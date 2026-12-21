@@ -41,7 +41,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 3D parallel training demos rendered with AXON Humanoid Studio's arena viewer.
-AI Sapiens uses staggered motion replay. Unitree Go1 uses a recorded handstand training replay (1,024 environments). Outer bays are illustrative.
+AI Sapiens uses staggered motion replay. Unitree Go1 uses a recorded handstand training replay (1,024 environments). All 169 bays use articulated models replaying the recorded motions with staggered timing.
 
 Unitree Go1
 BSD 3-Clause License

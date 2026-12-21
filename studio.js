@@ -53,7 +53,7 @@ async function loadClip(id, autoplay) {
   const version = ++sourceVersion;
   playOnLoad = autoplay;
   pendingTime = 0;
-  const src = 'media/motions/' + id + '.mp4';
+  const src = 'media/motions/' + id + '.mp4' + (id.startsWith('arena/') ? '?v=169' : '');
   film.removeAttribute('src');
   film.load();
   if (clipUrl) URL.revokeObjectURL(clipUrl);
@@ -102,7 +102,7 @@ function showExample(parallel, autoplay) {
     $('#arena-context').textContent = arena.context;
   }
   film.setAttribute('aria-label', parallel ? arena.label : titles[id] + ' 목표 자세와 학습 결과 비교');
-  film.poster = 'media/motions/' + path + (parallel ? '.jpg' : '.webp');
+  film.poster = 'media/motions/' + path + (parallel ? '.jpg?v=169' : '.webp');
   $('#total').textContent = clock(duration);
   $('#seek').max = duration;
   loadClip(path, autoplay);
