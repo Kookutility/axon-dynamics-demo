@@ -360,3 +360,17 @@ textarea{resize:vertical;margin:18px 0 8px;background:#f6f7f7}
   #edit-list button{padding:6px 9px;gap:4px}
   #pose-editor .edit-history{font-size:12px}
 }
+
+/* Short introduction on the personal homepage */
+.enterprise-link{background:#121717;color:white;border-bottom:1px solid #ffffff26}
+.enterprise-link .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-block:clamp(44px,4vw,68px)}
+.enterprise-link .kicker{color:var(--mint);font-size:12px;margin-bottom:13px}
+.enterprise-link .kicker:before{display:none}
+.enterprise-link h2{font-size:clamp(26px,2.25vw,36px)}
+.enterprise-link h2+p{margin-top:13px;color:#c6cfce;max-width:36em;text-wrap:pretty}
+.enterprise-link .primary{flex-shrink:0;min-height:48px;background:var(--mint);color:var(--dark)}
+.enterprise-link .primary:hover{background:#b5fff1}
+@media(max-width:840px){
+  .enterprise-link .wrap{flex-direction:column;align-items:start;gap:22px}
+  .enterprise-link h2+p{font-size:15px}
+}

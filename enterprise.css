@@ -1,0 +1,62 @@
+.nav .primary svg,.primary svg{width:17px}
+.kicker{font-size:12px;color:#007661;margin-bottom:14px}
+#solutions h1{font-size:clamp(32px,3.6vw,58px);font-weight:800;letter-spacing:-.055em;margin:0 0 16px;line-height:1.2;text-wrap:balance}
+.overview{font-size:clamp(17px,1.35vw,21px);color:#555c5d;text-wrap:pretty}
+.industries h2{font-size:clamp(23px,2vw,32px)}
+.industries button{margin-top:auto;border-bottom:1px solid #969e9e;padding:0 0 4px;font-size:15px}
+.industries button:hover,.address button:hover{color:#007661}
+.industries p,#field h2+p,.contact h2+p{font-size:clamp(16px,1.12vw,18px);line-height:1.75;color:#52595b;text-wrap:pretty}
+.contact h2+p,#field h2+p{margin-top:18px}
+.contact .kicker{color:var(--mint)}
+.contact .primary{background:var(--mint);color:#0b1615;min-height:50px;font-size:16px;padding:0 22px}
+.contact .primary:hover{background:#abffed}
+#field,.guide{border-top:1px solid var(--line)}
+.industries{display:grid;grid-template-columns:1fr 1fr;gap:clamp(25px,3vw,56px);margin-top:34px}
+.industries article{display:flex;flex-direction:column;align-items:start}
+.industries img{width:100%;border-radius:8px;aspect-ratio:2;object-fit:cover;margin-bottom:25px}
+.industries strong{margin:13px 0 6px;font-size:clamp(17px,1.25vw,20px);letter-spacing:-.035em}
+.industries p{padding-bottom:24px;max-width:38em}
+#field{display:grid;align-items:center;grid-template-columns:50% 44%;gap:6%}
+#field figure{position:relative;margin:0}
+#field img{width:100%;border-radius:8px}
+#field figcaption{position:absolute;bottom:12px;left:16px;font-size:12px;background:#101515c9;color:white;padding:3px 9px;border-radius:4px}
+#field .kicker span{font:740 12px/1.5 SUIT,sans-serif;letter-spacing:-.02em;background:#d9faf2;color:#01634f;padding:4px 9px;border-radius:4px}
+#field ol{list-style:none;padding:0;margin:24px 0 28px;border-top:1px solid var(--line);counter-reset:test}
+#field li{counter-increment:test;display:grid;align-items:baseline;grid-template-columns:25px 84px 1fr;gap:8px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+#field li:before{content:counter(test,decimal-leading-zero);color:#007661;font:600 13px Consolas,monospace}
+#field li span{color:#555b5b}
+.contact{color:white;background:#101212}
+.contact .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.contact h2+p{color:#cdd3d3}
+footer{border-top:1px solid #353939}
+#inquiry{width:min(92vw,550px)}
+#dismiss{width:36px;height:36px}
+#inquiry-form{display:grid;gap:14px}
+#inquiry label{font-size:14px}
+#inquiry :is(select,input,textarea){background:white;padding:10px 12px;display:block;font-size:16px;margin:5px 0 0}
+#inquiry p,.address{font-size:14px;color:#545d5b}
+#inquiry-help{margin-top:-8px}
+#inquiry-form+p{margin-top:16px}
+.address{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+.address a{text-decoration:underline;text-underline-offset:3px}
+.address button,#copy-status{color:#006e59}
+#copy-status:not(:empty){margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:1080px) and (min-width:841px){
+  #field{grid-template-columns:44% 52%;gap:4%}
+}
+@media(max-width:840px){
+  .nav .primary{margin-left:auto;min-height:36px;padding:0 12px;font-size:13px;gap:5px}
+  .industries,#field{grid-template-columns:1fr;gap:36px}
+  .industries strong{margin-top:7px}
+  .industries img{margin-bottom:18px}
+  .industries p{padding-bottom:16px}
+  #field figure{grid-row:2}
+  .contact .wrap{flex-direction:column;align-items:start}
+}
+@media(max-width:590px){
+  .industries{margin-top:24px}
+  .industries p,#field h2+p,.contact h2+p,.overview{font-size:15px}
+  .kicker{font-size:11px;margin-bottom:12px}
+  #field li{grid-template-columns:22px 1fr;gap:4px}
+  #field li span{grid-column:2}
+}

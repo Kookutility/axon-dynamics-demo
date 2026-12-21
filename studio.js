@@ -84,7 +84,7 @@ function seekTo(time) {
   if (film.readyState >= 1) film.currentTime = time;
 }
 const arenas = {
-  dance: { label: '휴머노이드 리듬 댄스 병렬 학습 데모', context: '휴머노이드 · 동작 연습', duration: 5.92 },
+  dance: { label: '휴머노이드 리듬 댄스 병렬 학습 데모', context: '휴머노이드 169대', duration: 5.92 },
   go1: { label: 'Go1 물구나무서기 병렬 학습 중계 다시보기', context: 'Go1 · 1,024개 환경 병렬 학습', duration: 4.56 }
 };
 function showExample(parallel, autoplay) {
@@ -294,7 +294,7 @@ $('#save').onclick = () => {
 };
 choose('dance', !reduced.matches, true);
 
-const dialog = $('dialog');
+const dialog = $('#studio-dialog');
 const entry = $('#entry'), upload = $('#upload');
 const start = $('#start'), finish = $('#finish');
 const localPreview = ['localhost','127.0.0.1'].includes(location.hostname);
@@ -498,13 +498,6 @@ $('#settings').onsubmit=async e=>{
   }
   $('#local').hidden=!localPreview;
 };
-function menu(open){
-  $('#nav').classList.toggle('open',open);
-  $('#menu').setAttribute('aria-expanded',String(open));
-  $('#menu').setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');
-}
-$('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));
-document.addEventListener('click',e=>{if(!$('#menu').contains(e.target))menu(false);});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false);});
 if (['#lab','#pallet-lab','#vehicle-lab','#services','#deployment','#about'].includes(location.hash)) location.replace('lab.html'+location.hash);
 if (['#training','#models','#studio'].includes(location.hash)) location.replace('#learn');
+if (location.hash === '#field') location.replace('enterprise.html#field');

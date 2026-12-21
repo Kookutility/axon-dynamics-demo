@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axon Dynamics | 기업·기관용 휴머노이드 스튜디오</title>
+  <meta name="description" content="교육·공공기관의 로봇 실습과 공연 기업의 안무 제작을 위한 AXON 휴머노이드 스튜디오. 분야별 도입 상담과 실기체 테스트 사전 문의를 안내합니다.">
+  <link rel="icon" href="axon-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="studio.css?v=split1">
+  <script src="navigation.js?v=1" defer></script>
+  <link rel="stylesheet" href="enterprise.css?v=2">
+  <script src="enterprise.js?v=1" defer></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M12 4l8 8-8 8"/></symbol>
+  <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+</svg>
+<header>
+  <div class="wrap nav">
+    <a href="./" aria-label="Axon Dynamics 홈"><img src="axon-ink.svg" width="142" height="38" alt="Axon Dynamics"></a>
+    <nav id="nav" aria-label="주 메뉴">
+      <a href="#solutions">활용 분야</a><a href="#field">실기체 테스트</a><a href="#guide">자주 묻는 질문</a><a href="./#verify">3D 데모 체험</a>
+    </nav>
+    <button class="primary" data-inquiry="general">도입 문의 <svg aria-hidden="true"><use href="#diagonal"/></svg></button>
+    <button id="menu" aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false"><svg><path d="M2 7h20M2 17h20"/></svg></button>
+  </div>
+</header>
+<main>
+  <section id="solutions" class="wrap section" aria-labelledby="solutions-title">
+    <p class="kicker">AXON for Organizations</p>
+    <h1 id="solutions-title">기업·기관용 휴머노이드 스튜디오</h1>
+    <p class="overview">웹에서 로봇에게 동작을 가르치고, 실제 기체에 적용하기 전에 3D로 확인하세요.</p>
+    <div class="industries">
+      <article>
+        <img src="media/fields/education.webp" width="1520" height="760" alt="여러 실습용 모니터에서 학생별로 동작을 비교하는 가상 교육 실습실">
+        <h2>교육·공공기관</h2>
+        <strong>실물 로봇이 한 대여도 학급 전체가 동시에 실습합니다</strong>
+        <p>직업계고와 대학, AI 교육체험센터에서 학생들이 각자 가상 로봇을 학습시키고 결과를 비교합니다. 기관이 보유한 GPU나 클라우드 GPU를 활용할 수 있습니다.</p>
+        <button data-inquiry="education">시범 수업 문의 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </article>
+      <article>
+        <img src="media/fields/performance.webp" width="1520" height="760" alt="무대 조명 아래 같은 안무를 연습하는 가상 휴머노이드 다섯 대">
+        <h2>공연·행사 기업</h2>
+        <strong>리허설 전에 무대 안무를 로봇 동작으로 구현합니다</strong>
+        <p>촬영한 영상이나 유튜브 링크에서 필요한 구간을 선택합니다. 안무와 로봇의 동작을 나란히 보고, 손을 드는 시점과 팔의 각도를 무대 연출에 맞게 조정합니다.</p>
+        <button data-inquiry="performance">공연 프로젝트 문의 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </article>
+    </div>
+  </section>
+  <section id="field" class="wrap section" aria-labelledby="field-title">
+    <figure>
+      <img src="media/fields/transfer.webp" width="1520" height="1100" loading="lazy" alt="가상 관절 구조와 로봇 외형을 한 자세로 겹쳐 표현한 3D 이미지">
+      <figcaption>3D 시뮬레이션 이미지</figcaption>
+    </figure>
+    <div>
+      <p class="kicker">Hardware Testing <span>서비스 준비 중</span></p>
+      <h2 id="field-title">학습한 동작을<br>실제 로봇에서 검증</h2>
+      <p>AXON이 실기체 테스트 대행 서비스를 준비하고 있습니다. 서비스가 시작되면 로봇을 보유하지 않아도 직접 만든 학습 파일로 검증을 의뢰할 수 있습니다.</p>
+      <ol>
+        <li><b>호환성 확인</b><span>대상 기종과 파일 형식, 확인할 동작을 협의합니다.</span></li>
+        <li><b>실기체 구동</b><span>시뮬레이션 검토 후 AXON이 실기체에서 동작을 재현합니다.</span></li>
+        <li><b>결과 전달</b><span>시연 영상과 관절별 오차 리포트를 제공합니다.</span></li>
+      </ol>
+      <button class="primary" data-inquiry="testing">실기체 테스트 사전 문의 <svg aria-hidden="true"><use href="#diagonal"/></svg></button>
+    </div>
+  </section>
+  <section class="wrap section guide" id="guide">
+    <div><p class="kicker">FAQ</p><h2>자주 묻는 질문</h2></div>
+    <div>
+      <details open><summary>학생마다 실물 로봇과 전용 GPU가 필요한가요?</summary><p>학생들은 각자 웹 브라우저에서 가상 로봇을 학습시키고 결과를 확인할 수 있습니다. 전용 GPU가 없는 실습실은 클라우드 GPU를 활용할 수 있습니다. 동시 실습 인원과 보유 장비를 알려 주시면 환경 구성을 함께 검토합니다.</p></details>
+      <details><summary>시범 수업이나 공연 프로젝트는 어떻게 시작하나요?</summary><p>시범 수업은 참여 인원과 실습 장비를 바탕으로 수업에서 다룰 동작과 실습 범위를 정합니다. 공연은 일정과 사용할 로봇을 확인한 뒤 대표 안무 한 구간을 골라 3D로 검토하는 방식부터 협의할 수 있습니다.</p></details>
+      <details><summary>자체 학습 파일로 실기체 테스트를 신청할 수 있나요?</summary><p>현재는 사전 문의만 받습니다. 학습 파일을 첨부하지 않고 로봇 기종과 파일 형식, 검증할 동작을 알려 주세요. 실제 파일 전달 방법과 일정은 서비스 개시 후 협의합니다.</p></details>
+    </div>
+  </section>
+  <section class="contact">
+    <div class="wrap section">
+      <div><p class="kicker">Contact</p><h2>기업·기관 도입 상담</h2>
+      <p>수업 규모나 공연 일정, 검증할 동작을 알려주세요.<br>목적에 맞는 실습 환경과 시범 운영 방식을 함께 검토합니다.</p></div>
+      <button class="primary" data-inquiry="general">도입 문의하기 <svg aria-hidden="true"><use href="#diagonal"/></svg></button>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><img src="axon-logo.svg" width="124" height="33" alt="Axon Dynamics"><a href="./">개인용 스튜디오</a><a href="lab.html#lab">산업 실험실</a><a href="media/motions/credits.txt">출처</a><a href="mailto:gusdn555@gmail.com">gusdn555@gmail.com</a></div></footer>
+<dialog id="inquiry" aria-labelledby="inquiry-title">
+  <div class="bar"><h3 id="inquiry-title">기업·기관 도입 문의</h3><button type="button" aria-label="닫기" id="dismiss"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></div>
+  <form id="inquiry-form">
+    <label>문의 분야<select id="topic">
+      <option value="general">일반 도입·협력</option>
+      <option value="education">교육·공공기관</option>
+      <option value="performance">공연·행사 기업</option>
+      <option value="testing">실기체 테스트 사전 문의</option>
+    </select></label>
+    <label>기관·기업명<input id="organization" maxlength="80" autocomplete="organization" placeholder="소속 기관 또는 기업명"></label>
+    <label>문의 내용<textarea rows="4" id="brief" aria-describedby="inquiry-help" maxlength="600"></textarea></label>
+    <p id="inquiry-help" role="status"></p>
+    <button class="primary" type="submit">메일 앱에서 작성하기 <svg aria-hidden="true"><use href="#diagonal"/></svg></button>
+  </form>
+  <p>메일 앱에서 내용을 확인하고 직접 보내주세요.</p>
+  <div class="address"><a href="mailto:gusdn555@gmail.com">gusdn555@gmail.com</a><button id="copy-inquiry">문의 내용 복사</button></div>
+  <p id="copy-status" role="status"></p>
+</dialog>
+</body>
+</html>
